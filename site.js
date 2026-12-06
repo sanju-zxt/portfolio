@@ -1578,13 +1578,13 @@
     function localAnswer(q) {
       var t = q.toLowerCase();
       if (t.match(/contact|email|reach|hire|message/)) return 'You can reach Lohith at ssanju200610@gmail.com, on LinkedIn (linkedin.com/in/lohith-sanju-p), GitHub (github.com/sanju-zxt), or Credly. Use the contact form on this page too.';
-      if (t.match(/resume|cv/)) return 'You can open Lohith's resume from the "Resume" button at the top of the page (assets/resume.pdf).';
+      if (t.match(/resume|cv/)) return "You can open Lohith's resume from the Resume button at the top of the page (assets/resume.pdf).";
       if (t.match(/experience|work|intern|job|role/)) return 'Experience: AWS Student Builder Group Leader @ AWS (Nov 2026–Present, volunteer); Data Analytics Intern @ Thiranex EduTech LLP (Dec 2026–Present, remote); Open Source Contributor @ SWOC S7 (Dec 2026–Present); Full Stack Development Intern @ Skyforger Technologies (Feb–Apr 2026).';
       if (t.match(/project|built|build|lattice|mlops|vvitu? ?hub|ignite/)) return 'Top projects: Lattice (post-quantum cryptography risk platform, 68 API routes, 300/300 tests), Insurance Cross-Sell MLOps (0.7978 ROC-AUC, 2.5x lift), VVIT Hub (Flutter campus super-app), IGNITE 2026 (event platform), herald-emergency (Gemini-powered incident intelligence). See the Projects vault for all 13.';
       if (t.match(/skill|stack|tech|language|tool/)) return 'Core stack: React/TypeScript/JS, Node/Python/FastAPI, Flutter/Firebase, ML/MLOps (scikit-learn, MLflow, Docker), AWS/cloud, data analytics, Git/GitHub. See the Skills section for the full breakdown.';
       if (t.match(/cert|credential|badge|credly/)) return 'Lohith has 43+ credentials across AI, data, cloud, security, and hackathons (AWS, IBM, Google Cloud, Oracle, Microsoft, HackerRank, Claude Academy). Open the Certifications vault or his Credly profile: credly.com/users/lohith-sanju-p.';
       if (t.match(/available|freelance|contract|hire/)) return 'Lohith is available for part-time remote contract work: weekday evenings (3–7 hrs) + weekends (6–10 hrs). Email ssanju200610@gmail.com.';
-      return 'I can help with Lohith's projects, experience, skills, certifications, or contact details. Try asking "What are Lohith's top projects?"';
+      return "I can help with Lohith's projects, experience, skills, certifications, or contact details. Try asking: What are Lohith's top projects?";
     }
 
     var history = [];
