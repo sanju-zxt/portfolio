@@ -16,7 +16,7 @@
  *                PDFs, api.github.com, formsubmit.co. Not our business.
  * ------------------------------------------------------------------------- */
 
-const CACHE_NAME = 'lsp-portfolio-v6';
+const CACHE_NAME = 'lsp-portfolio-v7';
 const CACHE_PREFIX = 'lsp-portfolio-';
 const OFFLINE_URL = './index.html';
 
