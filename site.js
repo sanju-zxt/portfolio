@@ -1512,6 +1512,8 @@
      17 - AI ASSISTANT (Gemini via Cloudflare Worker proxy)
      ========================================================== */
   (function () {
+    var $ = function (s, c) { return (c || document).querySelector(s); };
+    var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
     var fab = $('#chatFab');
     var panel = $('#chatPanel');
     var closeBtn = $('#chatClose');
@@ -1595,7 +1597,7 @@
       input.value = '';
       if (suggest) suggest.style.display = 'none';
 
-      var typing = addMsg('Thinking…', 'ai', 'chat-typing');
+      var typing = addMsg('Thinking...', 'ai', 'chat-typing');
 
       if (!CHAT_API) {
         typing.remove();

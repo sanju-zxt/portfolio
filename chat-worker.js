@@ -6,8 +6,11 @@
  *   2. Add secret:  wrangler secret put GEMINI_API_KEY
  *      (or in dashboard: Worker > Settings > Variables > Add Secret)
  *   3. Deploy. Copy the worker URL (e.g. https://portfolio-chat.<name>.workers.dev)
- *   4. In site.js set: window.PORTFOLIO_CHAT_API = 'https://...workers.dev';  (or set CHAT_API)
+ *   4. In site.js set CHAT_API to the Worker URL.
  *   5. Make sure index.html CSP connect-src allows your worker origin.
+ *
+ * Optional: set Worker variable GEMINI_MODEL (comma-separated) to force/override models.
+ * Default tries: gemini-3.5-flash-lite, gemini-3.5-flash, gemini-3.0-flash, gemini-2.5-flash, gemini-2.0-flash, gemini-2.0-flash-lite, gemini-1.5-flash-latest, gemini-1.5-flash, gemini-1.5-flash-8b
  *
  * The key stays server-side in the Worker secret. Never commit it.
  */
@@ -70,30 +73,58 @@ ${context}`;
     }
     contents.push({ role: 'user', parts: [{ text: message }] });
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY || '')}`;
+    const models = (env.GEMINI_MODEL
+      ? String(env.GEMINI_MODEL).split(',')
+      : [
+          'gemini-3.5-flash-lite',
+          'gemini-3.5-flash',
+          'gemini-3.0-flash',
+          'gemini-2.5-flash',
+          'gemini-2.0-flash',
+          'gemini-2.0-flash-lite',
+          'gemini-1.5-flash-latest',
+          'gemini-1.5-flash',
+          'gemini-1.5-flash-8b'
+        ]
+    ).map(s => s.trim()).filter(Boolean);
+
     const geminiBody = {
       systemInstruction: { parts: [{ text: system }] },
       contents,
       generationConfig: { temperature: 0.4, maxOutputTokens: 350 }
     };
 
-    let geminiRes;
-    try {
-      geminiRes = await fetch(geminiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(geminiBody)
-      });
-    } catch (err) {
-      return new Response(JSON.stringify({ error: 'Upstream request failed' }), { status: 502, headers });
+    let lastError = 'Gemini error';
+    let lastStatus = 502;
+    for (const model of models) {
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY || '')}`;
+      let geminiRes;
+      try {
+        geminiRes = await fetch(geminiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(geminiBody)
+        });
+      } catch (err) {
+        lastError = 'Upstream request failed';
+        lastStatus = 502;
+        continue;
+      }
+
+      const data = await geminiRes.json().catch(() => ({}));
+      if (!geminiRes.ok) {
+        lastError = data.error?.message || 'Gemini error';
+        lastStatus = geminiRes.status;
+        const msg = String(lastError).toLowerCase();
+        // Try next model when model name/version is unavailable.
+        if (geminiRes.status === 404 || msg.includes('not found') || msg.includes('not supported')) continue;
+        return new Response(JSON.stringify({ error: lastError, model }), { status: 502, headers });
+      }
+
+      const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || '';
+      return new Response(JSON.stringify({ reply, model }), { status: 200, headers });
     }
 
-    const data = await geminiRes.json().catch(() => ({}));
-    if (!geminiRes.ok) {
-      return new Response(JSON.stringify({ error: data.error?.message || 'Gemini error' }), { status: 502, headers });
-    }
-
-    const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || '';
-    return new Response(JSON.stringify({ reply }), { status: 200, headers });
+    return new Response(JSON.stringify({ error: lastError, tried: models }), { status: 502, headers });
   }
 };
