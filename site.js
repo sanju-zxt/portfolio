@@ -1522,7 +1522,7 @@
     if (!fab || !panel || !form || !input || !body) return;
 
     // Set this to your deployed Cloudflare Worker URL (see chat-worker.js).
-    var CHAT_API = window.PORTFOLIO_CHAT_API || '';
+    var CHAT_API = window.PORTFOLIO_CHAT_API || 'https://portfolio-chat.ssanju200610.workers.dev/';
 
     function openChat() {
       panel.hidden = false;
