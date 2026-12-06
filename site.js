@@ -1,6 +1,6 @@
 /* ============================================================
-   Lohith Sanju P — portfolio
-   canvas physics · reveals · telemetry · modals
+   Lohith Sanju P - portfolio
+   canvas physics | reveals | telemetry | modals
    ============================================================ */
 (function () {
   'use strict';
@@ -11,7 +11,7 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
   /* ==========================================================
-     1 · PARTICLE FIELD — triangular glyphs, flocking + cursor
+     1 | PARTICLE FIELD - triangular glyphs, flocking + cursor
      ========================================================== */
   var canvas = $('#fx');
   var ctx = canvas.getContext('2d', { alpha: true });
@@ -45,7 +45,7 @@
         vy: (Math.random() - 0.5) * 0.34,
         a: Math.random() * Math.PI * 2,
         size: 3.2 + Math.random() * 4.6,
-        kind: kind > 0.86 ? 2 : kind > 0.62 ? 1 : 0, // 0 neutral · 1 red · 2 cyan
+        kind: kind > 0.86 ? 2 : kind > 0.62 ? 1 : 0, // 0 neutral | 1 red | 2 cyan
         phase: Math.random() * Math.PI * 2,
         spin: (Math.random() - 0.5) * 0.02
       });
@@ -214,7 +214,7 @@
   });
 
   /* ==========================================================
-     2 · POINTER — custom cursor + canvas input + card spotlight
+     2 | POINTER - custom cursor + canvas input + card spotlight
      ========================================================== */
   var dot = $('.cursor-dot');
   var ring = $('.cursor-ring');
@@ -257,7 +257,7 @@
   if (finePointer && !reduceMotion) cursorLoop();
 
   /* ==========================================================
-     3 · NAV
+     3 | NAV
      ========================================================== */
   var nav = $('#nav');
   var navLinks = $('#navLinks');
@@ -311,7 +311,7 @@
   sectionEls.forEach(function (s) { activeObserver.observe(s); });
 
   /* ==========================================================
-     4 · SCROLL PROGRESS + BACK TO TOP
+     4 | SCROLL PROGRESS + BACK TO TOP
      ========================================================== */
   var progressBar = $('#progressBar');
   var toTop = $('#toTop');
@@ -329,7 +329,7 @@
   });
 
   /* ==========================================================
-     5 · REVEALS (staggered)
+     5 | REVEALS (staggered)
      ========================================================== */
   var revealEls = $$('.reveal');
 
@@ -368,7 +368,7 @@
   }
 
   /* ==========================================================
-     6 · COUNTERS
+     6 | COUNTERS
      ========================================================== */
   var counters = $$('[data-count]');
   if (counters.length && !reduceMotion) {
@@ -394,7 +394,7 @@
   }
 
   /* ==========================================================
-     7 · TYPEWRITER
+     7 | TYPEWRITER
      ========================================================== */
   var typeEl = $('#typeRole');
   if (typeEl) {
@@ -421,7 +421,7 @@
   }
 
   /* ==========================================================
-     8 · TELEMETRY HUD
+     8 | TELEMETRY HUD
      ========================================================== */
   var hudFps = $('#hudFps'), hudMem = $('#hudMem'), hudPing = $('#hudPing'),
       hudNet = $('#hudNet'), hudClock = $('#hudClock');
@@ -469,7 +469,7 @@
     if (!hudNet) return;
     var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if (!navigator.onLine) hudNet.textContent = 'offline';
-    else if (c && c.effectiveType) hudNet.textContent = c.effectiveType + (c.downlink ? ' · ' + Math.round(c.downlink) + 'Mb' : '');
+    else if (c && c.effectiveType) hudNet.textContent = c.effectiveType + (c.downlink ? ' | ' + Math.round(c.downlink) + 'Mb' : '');
     else hudNet.textContent = 'online';
   }
   net();
@@ -493,7 +493,7 @@
   setInterval(clock, 1000);
 
   /* ==========================================================
-     9 · PROJECT FILTERS
+     9 | PROJECT FILTERS
      ========================================================== */
   var filters = $$('.filter');
   var projects = $$('#projectsGrid .project');
@@ -538,7 +538,7 @@
   }
 
   /* ==========================================================
-     10 · MODALS
+     10 | MODALS
      ========================================================== */
   var certModal = $('#certModal');
   var postModal = $('#postModal');
@@ -594,7 +594,7 @@
   $$('.cert').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var parts = (btn.getAttribute('data-cert') || '').split('|');
-      fillCert(parts[0] || 'Certificate', parts[1] || '—', parts[2] || '—', parts[3] || '—', parts[4] || '', parts[5] || '');
+      fillCert(parts[0] || 'Certificate', parts[1] || '-', parts[2] || '-', parts[3] || '-', parts[4] || '', parts[5] || '');
     });
   });
 
@@ -605,7 +605,7 @@
   window.closeCertModal = function () { closeModal(certModal); };
 
   /* ==========================================================
-     10b · CERTIFICATE VAULT (collapsed until clicked)
+     10b | CERTIFICATE VAULT (collapsed until clicked)
      ========================================================== */
   var certsToggle = $('#certsToggle');
   var certsPanel = $('#certsPanel');
@@ -655,7 +655,7 @@
   openCertsFromHash();
 
   /* ==========================================================
-     11 · ARTICLES
+     11 | ARTICLES
      ========================================================== */
   var articles = [
     {
@@ -664,16 +664,16 @@
       date: 'April 15, 2026',
       read: '6 min read',
       tags: ['AI', 'Machine Learning', 'Python', 'TensorFlow', 'Beginners'],
-      body: '<p>Artificial Intelligence can feel overwhelming at first, but breaking it down into manageable steps makes the journey not just possible, but genuinely exciting. When I first started exploring AI during my BE CSE (Data Science) program, I had no idea where to begin. There were frameworks, algorithms, and mathematical concepts everywhere — and it was intimidating. But looking back, the key was consistency and building from the ground up.</p>' +
+      body: '<p>Artificial Intelligence can feel overwhelming at first, but breaking it down into manageable steps makes the journey not just possible, but genuinely exciting. When I first started exploring AI during my BE CSE (Data Science) program, I had no idea where to begin. There were frameworks, algorithms, and mathematical concepts everywhere - and it was intimidating. But looking back, the key was consistency and building from the ground up.</p>' +
         '<h4><i class="fas fa-route"></i> The roadmap that worked for me</h4>' +
         '<p>My journey began with strengthening my Python fundamentals. Before touching any ML library, I made sure I was comfortable with data structures, file handling, and object-oriented programming. This foundation proved invaluable when I started working with NumPy and Pandas for data manipulation.</p>' +
-        '<p>Next, I dove into the core machine learning concepts — supervised vs unsupervised learning, regression, classification, clustering. I practiced these using scikit-learn, building small models on datasets from Kaggle. The "aha" moment came when I trained my first linear regression model and saw it predict values with reasonable accuracy.</p>' +
+        '<p>Next, I dove into the core machine learning concepts - supervised vs unsupervised learning, regression, classification, clustering. I practiced these using scikit-learn, building small models on datasets from Kaggle. The "aha" moment came when I trained my first linear regression model and saw it predict values with reasonable accuracy.</p>' +
         '<h4><i class="fas fa-lightbulb"></i> From theory to real projects</h4>' +
-        '<p>The real learning happened when I moved beyond tutorials. I started building FraudShieldAI — an end-to-end fraud detection system. This project forced me to understand data preprocessing, feature engineering, model selection, and deployment. I used Python with Flask for the backend and integrated machine learning models to detect suspicious patterns in real time.</p>' +
+        '<p>The real learning happened when I moved beyond tutorials. I started building FraudShieldAI - an end-to-end fraud detection system. This project forced me to understand data preprocessing, feature engineering, model selection, and deployment. I used Python with Flask for the backend and integrated machine learning models to detect suspicious patterns in real time.</p>' +
         '<p>My advice to anyone starting out: don\'t get stuck in "tutorial hell." Pick a problem that excites you, find a dataset, and build something. It will be messy, you\'ll face errors, but that\'s where the real growth happens.</p>' +
         '<h4><i class="fas fa-book-open"></i> Resources I recommend</h4>' +
         '<ul><li><strong>Python:</strong> Automate the Boring Stuff + the official docs</li><li><strong>ML theory:</strong> Andrew Ng\'s Machine Learning course on Coursera</li><li><strong>Practice:</strong> Kaggle competitions and datasets</li><li><strong>Deep learning:</strong> TensorFlow tutorials + the Fast.ai course</li><li><strong>Community:</strong> GitHub, r/MachineLearning, and the tech side of X</li></ul>' +
-        '<p>Remember, every expert was once a beginner who refused to give up. Start small, stay consistent, and let your curiosity drive you. The AI field is vast, but you don\'t need to know everything — you just need to start.</p>'
+        '<p>Remember, every expert was once a beginner who refused to give up. Start small, stay consistent, and let your curiosity drive you. The AI field is vast, but you don\'t need to know everything - you just need to start.</p>'
     },
     {
       cat: 'firebase',
@@ -681,16 +681,16 @@
       date: 'March 28, 2026',
       read: '5 min read',
       tags: ['Firebase', 'Firestore', 'Real-time', 'Backend', 'Web'],
-      body: '<p>Firebase completely changed how I approach backend development. As a frontend-focused developer, the idea of setting up servers, managing databases, and handling authentication felt daunting. Then I discovered Firebase — and suddenly I could build full-stack applications without writing a single line of backend infrastructure code.</p>' +
+      body: '<p>Firebase completely changed how I approach backend development. As a frontend-focused developer, the idea of setting up servers, managing databases, and handling authentication felt daunting. Then I discovered Firebase - and suddenly I could build full-stack applications without writing a single line of backend infrastructure code.</p>' +
         '<h4><i class="fas fa-project-diagram"></i> Why I chose Firebase for Smart Dashboard</h4>' +
-        '<p>When I built Smart Dashboard — a real-time student monitoring system — I needed live data updates, user authentication, and a scalable database. Firebase provided all three out of the box. Firestore\'s real-time sync meant that when a teacher updated a student\'s grade, it appeared instantly on every connected device without me writing any WebSocket code.</p>' +
+        '<p>When I built Smart Dashboard - a real-time student monitoring system - I needed live data updates, user authentication, and a scalable database. Firebase provided all three out of the box. Firestore\'s real-time sync meant that when a teacher updated a student\'s grade, it appeared instantly on every connected device without me writing any WebSocket code.</p>' +
         '<p>The authentication system handled Google sign-in, email/password, and even anonymous auth with a few lines of configuration. For a student project, that saved me weeks.</p>' +
         '<h4><i class="fas fa-fire"></i> Key lessons from production</h4>' +
         '<p>Structure your Firestore collections wisely from day one. I learned this the hard way when my initial nested document structure caused expensive reads. Flatten your data where possible, use subcollections for hierarchical data, and always index the fields you query frequently.</p>' +
         '<p>Security rules are non-negotiable. I initially had open rules for development, but before deploying I implemented strict rules based on authentication and role-based access. The rules simulator was a lifesaver for testing these without breaking the app.</p>' +
         '<h4><i class="fas fa-rocket"></i> The Firebase ecosystem</h4>' +
         '<ul><li><strong>Firestore:</strong> NoSQL database with real-time sync and offline persistence</li><li><strong>Authentication:</strong> multiple sign-in methods with minimal setup</li><li><strong>Cloud Functions:</strong> serverless backend logic triggered by events</li><li><strong>Hosting:</strong> fast CDN deployment with custom domains</li><li><strong>Cloud Storage:</strong> file uploads with security-rule integration</li></ul>' +
-        '<p>For anyone starting out in full-stack development, Firebase is the perfect bridge. It lets you focus on building features instead of managing infrastructure. Smart Dashboard went from idea to deployment in under two weeks — something that would have taken months with a traditional backend setup.</p>'
+        '<p>For anyone starting out in full-stack development, Firebase is the perfect bridge. It lets you focus on building features instead of managing infrastructure. Smart Dashboard went from idea to deployment in under two weeks - something that would have taken months with a traditional backend setup.</p>'
     },
     {
       cat: 'career',
@@ -698,16 +698,16 @@
       date: 'February 10, 2026',
       read: '7 min read',
       tags: ['Career', 'Full Stack', 'React', 'Node.js', 'Learning'],
-      body: '<p>My coding journey started in the most unglamorous way possible — with basic C programs in my first year of BE CSE (Data Science). I remember writing my first "Hello World" and feeling like I had unlocked a secret power. Those printf statements, loops, and pointer concepts seemed trivial at the time, but they were quietly building the logical thinking every developer needs.</p>' +
+      body: '<p>My coding journey started in the most unglamorous way possible - with basic C programs in my first year of BE CSE (Data Science). I remember writing my first "Hello World" and feeling like I had unlocked a secret power. Those printf statements, loops, and pointer concepts seemed trivial at the time, but they were quietly building the logical thinking every developer needs.</p>' +
         '<h4><i class="fas fa-seedling"></i> The foundation years</h4>' +
         '<p>C taught me memory management, data structures, and algorithmic thinking. When I moved to JavaScript, the syntax felt familiar but the ecosystem was overwhelming. I spent nights debugging why a React component wouldn\'t re-render, only to realise I had mutated state directly. Those frustrating moments were the best teachers.</p>' +
-        '<p>My breakthrough came when I stopped jumping between tutorials and committed to building projects. I rebuilt my college\'s attendance system as a web app. It was ugly, buggy, and slow — but it was mine. That project taught me more than any course ever could.</p>' +
+        '<p>My breakthrough came when I stopped jumping between tutorials and committed to building projects. I rebuilt my college\'s attendance system as a web app. It was ugly, buggy, and slow - but it was mine. That project taught me more than any course ever could.</p>' +
         '<h4><i class="fas fa-layer-group"></i> Discovering the full stack</h4>' +
         '<p>The real magic happened when I connected my React frontend to a Node.js backend for the first time. Seeing data flow from a database, through an API, and render dynamically on screen felt like wizardry. I started exploring MongoDB for databases, Express for APIs, and eventually Firebase for serverless backends.</p>' +
         '<p>Today I architect applications that combine React frontends with Python/Node.js backends, integrate machine learning models, and deploy to the cloud. The journey from printf to production deployment has been chaotic, humbling, and incredibly rewarding.</p>' +
         '<h4><i class="fas fa-heart"></i> What I wish I knew earlier</h4>' +
-        '<ul><li><strong>Consistency beats intensity:</strong> code a little every day rather than cramming on weekends</li><li><strong>Read the documentation:</strong> it\'s boring but saves hours of debugging later</li><li><strong>Build in public:</strong> share projects on GitHub and LinkedIn — opportunities find you</li><li><strong>Embrace imposter syndrome:</strong> everyone feels it; keep building anyway</li><li><strong>Community matters:</strong> join developer communities, attend hackathons, collaborate on open source</li></ul>' +
-        '<p>If you\'re just starting out, trust the process. The late nights debugging, the Stack Overflow rabbit holes, the failed deployments — they all add up. Every expert you admire was once exactly where you are now. Keep coding, keep learning, and most importantly, keep building.</p>'
+        '<ul><li><strong>Consistency beats intensity:</strong> code a little every day rather than cramming on weekends</li><li><strong>Read the documentation:</strong> it\'s boring but saves hours of debugging later</li><li><strong>Build in public:</strong> share projects on GitHub and LinkedIn - opportunities find you</li><li><strong>Embrace imposter syndrome:</strong> everyone feels it; keep building anyway</li><li><strong>Community matters:</strong> join developer communities, attend hackathons, collaborate on open source</li></ul>' +
+        '<p>If you\'re just starting out, trust the process. The late nights debugging, the Stack Overflow rabbit holes, the failed deployments - they all add up. Every expert you admire was once exactly where you are now. Keep coding, keep learning, and most importantly, keep building.</p>'
     }
   ];
 
@@ -734,7 +734,7 @@
   window.closeBlogModal = function () { closeModal(postModal); };
 
   /* ==========================================================
-     12 · KEYFRAME USED BY THE FILTER ANIMATION
+     12 | KEYFRAME USED BY THE FILTER ANIMATION
      ========================================================== */
   var style = document.createElement('style');
   style.textContent = '@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}';
@@ -744,7 +744,7 @@
 
 
 /* ============================================================
-   V2 module — theme switch, project vault, cert search,
+   V2 module - theme switch, project vault, cert search,
    case studies, command palette, github stats, contact form,
    deep links, service worker
    ============================================================ */
@@ -757,7 +757,7 @@
   var root = document.documentElement;
 
   /* ==========================================================
-     1 · THEME
+     1 | THEME
      ========================================================== */
   var themeBtn = $('#themeToggle');
 
@@ -787,7 +787,7 @@
   }
 
   /* ==========================================================
-     2 · GENERIC VAULT (projects)
+     2 | GENERIC VAULT (projects)
      ========================================================== */
   function wireVault(toggleEl, panelEl) {
     if (!toggleEl || !panelEl) return null;
@@ -828,11 +828,11 @@
   }
 
   /* ==========================================================
-     3 · PROJECT CASE STUDIES
+     3 | PROJECT CASE STUDIES
      ========================================================== */
   var CASES = {
     'Insurance Cross-Sell MLOps': {
-      tag: 'mlops · production ml',
+      tag: 'mlops | production ml',
       problem: 'An insurer wants to know which policyholders will buy vehicle insurance, but the outreach list is untargeted so sales teams burn calls on people who never convert.',
       built: [
         'Config-driven training package (xsell) with pydantic config, feature builder, threshold tuning and a versioned model artifact.',
@@ -843,7 +843,7 @@
       next: 'Drift monitoring, registry-driven promotion instead of an env var, and a CI retrain gate before any further feature work.'
     },
     'IGNITE 2026': {
-      tag: 'react · product site',
+      tag: 'react | product site',
       problem: 'A four-week industry prototyping sprint for a college needed a real registration product: countdown, eligibility, payments and legally-required policy pages, live before launch week.',
       built: [
         'Single source of truth in eventConfig.ts so every page renders from one data file.',
@@ -854,7 +854,7 @@
       next: 'The submission side is stubbed: real registrations still route through a form link, and payment status is marked pending.'
     },
     'signbridge-isl': {
-      tag: 'computer vision · accessibility',
+      tag: 'computer vision | accessibility',
       problem: 'Indian Sign Language has almost no real-time tooling: deaf users cannot be understood by people who do not sign.',
       built: [
         'MediaPipe Pose + Hands extract landmarks in the browser, streamed over WebSocket to a Python inference service.',
@@ -865,7 +865,7 @@
       next: 'Continuous signing is the hard part: isolated signs do not compose into grammar yet, so sentence-level recognition is the next step.'
     },
     'herald-emergency': {
-      tag: 'ai · incident response',
+      tag: 'ai | incident response',
       problem: 'Emergency coordinators drown in unstructured reports: calls, messages and documents arrive faster than anyone can read them.',
       built: [
         'Gemini-powered extraction that turns free-text incident reports into structured entities and events.',
@@ -876,7 +876,7 @@
       next: 'Everything is a web demo: no dispatch integrations, no offline mode, and no evaluation set for extraction accuracy.'
     },
     'sentinel-prototype': {
-      tag: 'accessibility · haptics',
+      tag: 'accessibility | haptics',
       problem: 'Screen readers talk constantly, which is exhausting and unsafe in motion. Blind users need directional guidance, not narration.',
       built: [
         'Silence-first interaction model: obstacles are encoded as haptic direction and intensity instead of speech.',
@@ -887,7 +887,7 @@
       next: 'Needs real blind participants to validate the cue language; a phone-only prototype cannot prove safety.'
     },
     'BQT-MDQW': {
-      tag: 'quantum · research',
+      tag: 'quantum | research',
       problem: 'Quantum walk routing is usually published as maths on paper with no reproducible artefact.',
       built: [
         'Qiskit Aer implementation of coined quantum walks combined with classical MDQW routing.',
@@ -898,7 +898,7 @@
       next: 'Simulator-only results do not survive noise assumptions; the next step is a noise model plus error mitigation.'
     },
     'BharatLensAI': {
-      tag: 'vision · multilingual',
+      tag: 'vision | multilingual',
       problem: 'Image understanding tools assume English, so Indian users get descriptions in a language they may not read.',
       built: [
         'Vision model output piped through a translation layer into Indian languages.',
@@ -909,7 +909,7 @@
       next: 'Needs a proper evaluation of translation quality and a latency budget for large images.'
     },
     'SignBridge2Vision': {
-      tag: 'speech · avatar',
+      tag: 'speech | avatar',
       problem: 'Live speech is invisible to deaf users in meetings and classrooms.',
       built: [
         'Streaming speech-to-text feeding a sign avatar so the output is signed instead of captioned.',
@@ -920,7 +920,7 @@
       next: 'Avatar naturalness and sign grammar are the open problems; the pipeline proves the plumbing, not the fluency.'
     },
     'FraudShieldAI': {
-      tag: 'ml · mobile',
+      tag: 'ml | mobile',
       problem: 'Fraud alerts that only say "suspicious" train users to ignore them.',
       built: [
         'On-device scoring so transaction data never leaves the phone.',
@@ -931,7 +931,7 @@
       next: 'Needs a labelled, privacy-cleared dataset before the model can be tuned beyond prototype accuracy.'
     },
     'vision-bridge': {
-      tag: 'react · firebase',
+      tag: 'react | firebase',
       problem: 'Student innovators have ideas but no route to mentors, funding or teams.',
       built: [
         'Firebase auth and Firestore data model for ideas, profiles and opportunities.',
@@ -953,7 +953,7 @@
       next: 'Frontend only: the graph layout struggles past a few thousand nodes and needs clustering.'
     },
     'smart-dashboard': {
-      tag: 'analytics · firebase',
+      tag: 'analytics | firebase',
       problem: 'Attendance, marks and progress live in separate spreadsheets that nobody reconciles.',
       built: [
         'Real-time Firestore-backed dashboard for attendance, grades and progress.',
@@ -964,7 +964,7 @@
       next: 'No role-based access control yet: staff and student views share the same data path.'
     },
     'portfolio': {
-      tag: 'vanilla js · canvas',
+      tag: 'vanilla js | canvas',
       problem: 'Most portfolios are template-shaped: same grid, same three cards, nothing that shows how the person actually builds.',
       built: [
         'Hand-written HTML, CSS and JavaScript with no framework and no build step.',
@@ -988,7 +988,7 @@
     })[0];
 
     $('#caseTitle').textContent = title;
-    $('#caseSub').textContent = data.tag + (card ? ' · project ' + card.getAttribute('data-idx') : '');
+    $('#caseSub').textContent = data.tag + (card ? ' | project ' + card.getAttribute('data-idx') : '');
 
     var html = '<div class="case-block"><h4>problem</h4><p>' + data.problem + '</p></div>';
     html += '<div class="case-block"><h4>what I built</h4><ul>' + data.built.map(function (li) { return '<li>' + li + '</li>'; }).join('') + '</ul></div>';
@@ -1046,7 +1046,7 @@
   });
 
   /* ==========================================================
-     4 · CERTIFICATE SEARCH + MODAL BROWSING
+     4 | CERTIFICATE SEARCH + MODAL BROWSING
      ========================================================== */
   var certCards = $$('.cert');
   var certSearch = $('#certSearch');
@@ -1155,7 +1155,7 @@
   }
 
   /* ==========================================================
-     5 · COMMAND PALETTE
+     5 | COMMAND PALETTE
      ========================================================== */
   var palette = $('#palette');
   var paletteInput = $('#paletteInput');
@@ -1212,9 +1212,9 @@
         run: function () { more.click(); }
       });
     });
-    items.push({ label: 'email · ssanju200610@gmail.com', hint: 'contact', icon: 'fa-envelope', run: function () { location.href = 'mailto:ssanju200610@gmail.com'; } });
-    items.push({ label: 'github · sanju-zxt', hint: 'contact', icon: 'fa-github', run: function () { window.open('https://github.com/sanju-zxt', '_blank', 'noopener'); } });
-    items.push({ label: 'linkedin · lohith-sanju-p', hint: 'contact', icon: 'fa-linkedin', run: function () { window.open('https://www.linkedin.com/in/lohith-sanju-p', '_blank', 'noopener'); } });
+    items.push({ label: 'email | ssanju200610@gmail.com', hint: 'contact', icon: 'fa-envelope', run: function () { location.href = 'mailto:ssanju200610@gmail.com'; } });
+    items.push({ label: 'github | sanju-zxt', hint: 'contact', icon: 'fa-github', run: function () { window.open('https://github.com/sanju-zxt', '_blank', 'noopener'); } });
+    items.push({ label: 'linkedin | lohith-sanju-p', hint: 'contact', icon: 'fa-linkedin', run: function () { window.open('https://www.linkedin.com/in/lohith-sanju-p', '_blank', 'noopener'); } });
     items.push({ label: 'resume (pdf)', hint: 'download', icon: 'fa-file-arrow-down', run: function () { window.open('assets/resume.pdf', '_blank', 'noopener'); } });
     items.push({ label: 'toggle light / dark theme', hint: 'theme', icon: 'fa-circle-half-stroke', run: function () { if (themeBtn) themeBtn.click(); } });
     return items;
@@ -1306,7 +1306,7 @@
   }
 
   /* ==========================================================
-     6 · GITHUB STATS
+     6 | GITHUB STATS
      ========================================================== */
   (function githubStats() {
     var strip = $('#ghStrip');
@@ -1375,7 +1375,7 @@
   })();
 
   /* ==========================================================
-     7 · CONTACT FORM
+     7 | CONTACT FORM
      ========================================================== */
   (function contactForm() {
     var form = $('#contactForm');
@@ -1394,9 +1394,9 @@
 
     function mailtoFallback(data) {
       var subject = encodeURIComponent('Portfolio enquiry from ' + data.name);
-      var body = encodeURIComponent(data.message + '\n\n— ' + data.name + ' (' + data.email + ')');
+      var body = encodeURIComponent(data.message + '\n\n- ' + data.name + ' (' + data.email + ')');
       location.href = 'mailto:' + EMAIL + '?subject=' + subject + '&body=' + body;
-      say('Opening your mail app — send the draft to reach me.', 'is-ok');
+      say('Opening your mail app - send the draft to reach me.', 'is-ok');
     }
 
     form.addEventListener('submit', function (e) {
@@ -1406,10 +1406,10 @@
       var message = (form.elements.message.value || '').trim();
       var honey = (form.elements._honey.value || '').trim();
 
-      if (honey) { say('Message sent — thanks.', 'is-ok'); form.reset(); return; }
+      if (honey) { say('Message sent - thanks.', 'is-ok'); form.reset(); return; }
       if (name.length < 2) { say('Add your name so I know who I am replying to.', 'is-bad'); form.elements.name.focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('That email address looks incomplete.', 'is-bad'); form.elements.email.focus(); return; }
-      if (message.length < 12) { say('A little more detail helps — 12 characters minimum.', 'is-bad'); form.elements.message.focus(); return; }
+      if (message.length < 12) { say('A little more detail helps - 12 characters minimum.', 'is-bad'); form.elements.message.focus(); return; }
 
       var data = { name: name, email: email, message: message };
       if (!endpoint) { say('No form endpoint configured yet.', 'is-bad'); mailtoFallback(data); return; }
@@ -1432,7 +1432,7 @@
         return r.json().catch(function () { return {}; });
       }).then(function () {
         form.reset();
-        say('Sent — I usually reply within a day.', 'is-ok');
+        say('Sent - I usually reply within a day.', 'is-ok');
       }).catch(function () {
         say('Form service unreachable, falling back to email.', 'is-bad');
         mailtoFallback(data);
@@ -1441,11 +1441,11 @@
       });
     });
 
-    if (status) status.textContent = 'Sends straight to my inbox — no mail client needed.';
+    if (status) status.textContent = 'Sends straight to my inbox - no mail client needed.';
   })();
 
   /* ==========================================================
-     8 · DEEP LINKS
+     8 | DEEP LINKS
      ========================================================== */
   function pulse(el) {
     if (!el) return;
@@ -1499,7 +1499,7 @@
   else window.addEventListener('load', function () { setTimeout(handleHash, 300); });
 
   /* ==========================================================
-     9 · SERVICE WORKER
+     9 | SERVICE WORKER
      ========================================================== */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
@@ -1509,7 +1509,7 @@
 })();
 
   /* ==========================================================
-     17 — AI ASSISTANT (Gemini via Cloudflare Worker proxy)
+     17 - AI ASSISTANT (Gemini via Cloudflare Worker proxy)
      ========================================================== */
   (function () {
     var fab = $('#chatFab');
@@ -1570,7 +1570,7 @@
         'Experience: ' + exps.join(' || '),
         'Projects: ' + projects.join(', '),
         'Skills: ' + skills.join(', '),
-        'Certifications: 43+ credentials (AWS, IBM, Google Cloud, Oracle, Microsoft, HackerRank, Claude Academy, hackathons) — see Certifications vault on site.',
+        'Certifications: 43+ credentials (AWS, IBM, Google Cloud, Oracle, Microsoft, HackerRank, Claude Academy, hackathons) - see Certifications vault on site.',
         'Highlights: Lattice (post-quantum crypto risk platform, 68 API routes, 300/300 tests, live), Insurance Cross-Sell MLOps (0.7978 ROC-AUC, 2.5x lift, 47 tests), VVIT Hub (Flutter campus app), herald-emergency (Gemini incident intelligence).'
       ].join('\n');
     }
@@ -1578,13 +1578,13 @@
     function localAnswer(q) {
       var t = q.toLowerCase();
       if (t.match(/contact|email|reach|hire|message/)) return 'You can reach Lohith at ssanju200610@gmail.com, on LinkedIn (linkedin.com/in/lohith-sanju-p), GitHub (github.com/sanju-zxt), or Credly. Use the contact form on this page too.';
-      if (t.match(/resume|cv/)) return 'You can open Lohith’s resume from the “Resume” button at the top of the page (assets/resume.pdf).';
+      if (t.match(/resume|cv/)) return 'You can open Lohith's resume from the "Resume" button at the top of the page (assets/resume.pdf).';
       if (t.match(/experience|work|intern|job|role/)) return 'Experience: AWS Student Builder Group Leader @ AWS (Nov 2026–Present, volunteer); Data Analytics Intern @ Thiranex EduTech LLP (Dec 2026–Present, remote); Open Source Contributor @ SWOC S7 (Dec 2026–Present); Full Stack Development Intern @ Skyforger Technologies (Feb–Apr 2026).';
       if (t.match(/project|built|build|lattice|mlops|vvitu? ?hub|ignite/)) return 'Top projects: Lattice (post-quantum cryptography risk platform, 68 API routes, 300/300 tests), Insurance Cross-Sell MLOps (0.7978 ROC-AUC, 2.5x lift), VVIT Hub (Flutter campus super-app), IGNITE 2026 (event platform), herald-emergency (Gemini-powered incident intelligence). See the Projects vault for all 13.';
       if (t.match(/skill|stack|tech|language|tool/)) return 'Core stack: React/TypeScript/JS, Node/Python/FastAPI, Flutter/Firebase, ML/MLOps (scikit-learn, MLflow, Docker), AWS/cloud, data analytics, Git/GitHub. See the Skills section for the full breakdown.';
       if (t.match(/cert|credential|badge|credly/)) return 'Lohith has 43+ credentials across AI, data, cloud, security, and hackathons (AWS, IBM, Google Cloud, Oracle, Microsoft, HackerRank, Claude Academy). Open the Certifications vault or his Credly profile: credly.com/users/lohith-sanju-p.';
       if (t.match(/available|freelance|contract|hire/)) return 'Lohith is available for part-time remote contract work: weekday evenings (3–7 hrs) + weekends (6–10 hrs). Email ssanju200610@gmail.com.';
-      return 'I can help with Lohith’s projects, experience, skills, certifications, or contact details. Try asking “What are Lohith’s top projects?”';
+      return 'I can help with Lohith's projects, experience, skills, certifications, or contact details. Try asking "What are Lohith's top projects?"';
     }
 
     var history = [];
@@ -1599,7 +1599,7 @@
 
       if (!CHAT_API) {
         typing.remove();
-        addMsg(localAnswer(q) + '\n\n(AI mode is not configured yet — add your Worker URL to CHAT_API in site.js.)', 'ai', 'chat-msg-muted');
+        addMsg(localAnswer(q) + '\n\n(AI mode is not configured yet - add your Worker URL to CHAT_API in site.js.)', 'ai', 'chat-msg-muted');
         return;
       }
 
@@ -1618,7 +1618,7 @@
         addMsg(reply, 'ai');
       } catch (err) {
         typing.remove();
-        addMsg(localAnswer(q) + '\n\n(Live AI unavailable right now — showing local answer.)', 'ai', 'chat-msg-muted');
+        addMsg(localAnswer(q) + '\n\n(Live AI unavailable right now - showing local answer.)', 'ai', 'chat-msg-muted');
       }
     }
 

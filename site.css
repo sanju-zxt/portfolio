@@ -1,5 +1,5 @@
 /* ============================================================
-   Lohith Sanju P — portfolio
+   Lohith Sanju P - portfolio
    dark telemetry / terminal system
    ============================================================ */
 
@@ -300,7 +300,7 @@ body.has-cursor .cursor-dot,body.has-cursor .cursor-ring{ opacity:1; }
 .project.is-hidden{ display:none; }
 
 /* ============================================================
-   CERTIFICATIONS — collapsible vault
+   CERTIFICATIONS - collapsible vault
    ============================================================ */
 .vault{ border:1px solid var(--line); border-radius:8px; background:linear-gradient(180deg, var(--panel-2), var(--panel)); overflow:hidden; box-shadow:0 30px 70px -55px #000; }
 .vault-toggle{ display:flex; align-items:center; gap:16px; width:100%; padding:16px 20px; text-align:left; transition:background .25s; }
@@ -512,7 +512,7 @@ body.has-cursor .cursor-dot,body.has-cursor .cursor-ring{ opacity:1; }
 [data-reveal]:not(.is-in){ transition:opacity .75s, transform .75s; }
 
 /* ============================================================
-   V2 — theme switch, vault toolbars, palette, github stats,
+   V2 - theme switch, vault toolbars, palette, github stats,
    contact form, case studies
    ============================================================ */
 

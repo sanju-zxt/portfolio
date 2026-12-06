@@ -1,6 +1,6 @@
-# Portfolio — sanju.runs-at.dev
+# Portfolio - sanju.runs-at.dev
 
-Personal portfolio for **Lohith Sanju P** — full-stack developer, AI/data engineer, and AWS Student Builder Group Leader at VVIT Bengaluru.
+Personal portfolio for **Lohith Sanju P** - full-stack developer, AI/data engineer, and AWS Student Builder Group Leader at VVIT Bengaluru.
 
 **Live site:** https://sanju.runs-at.dev/
 
@@ -10,25 +10,25 @@ Personal portfolio for **Lohith Sanju P** — full-stack developer, AI/data engi
 |---------|----------|
 | **Home** | Name, typewriter role line, CTAs, portrait panel, live terminal block |
 | **About** | Background, AWS SBG Leader callout, `profile.json` panel, stats, live GitHub strip |
-| **Experience** | Timeline — AWS SBG Leader (AWS, volunteer, Nov 2026–present), Data Analytics Intern (Thiranex, Dec 2026–present), OSS Contributor (SWOC S7, Dec 2026–present), Full Stack Intern (Skyforger, Feb–Apr 2026) |
+| **Experience** | Timeline - AWS SBG Leader (AWS, volunteer, Nov 2026–present), Data Analytics Intern (Thiranex, Dec 2026–present), OSS Contributor (SWOC S7, Dec 2026–present), Full Stack Intern (Skyforger, Feb–Apr 2026) |
 | **Skills** | Eight cards: frontend, app, backend, AI & data, MLOps, quantum, cloud & community, security & tools |
 | **Projects** | 13 project cards (vault) with filters, case-study modal, metrics and live/code links |
 | **Certifications** | 43 credentials in a vault (search + category chips + prev/next modal + verify links) |
 | **Blog** | Three articles in an in-page reader modal |
 | **Contact** | Contact form (FormSubmit) + Email, GitHub, LinkedIn, Credly, CTA band |
-| **AI Assistant** | Floating chat widget (Gemini via Cloudflare Worker proxy) — answers questions about my work |
+| **AI Assistant** | Floating chat widget (Gemini via Cloudflare Worker proxy) - answers questions about my work |
 
 ## Stack
 
-Plain **HTML, CSS and vanilla JavaScript** — no framework, no bundler, no build step.
+Plain **HTML, CSS and vanilla JavaScript** - no framework, no bundler, no build step.
 
-- **Palette** — `#050507` base, crimson accent, cyan accent. Tokens in `:root` in `site.css` (light/dark themes).
-- **Type** — Inter + JetBrains Mono.
-- **Canvas FX** — custom 2D particle/boids field (`#fx`), DPR-capped, paused when hidden, reduced-motion safe.
-- **Reveals** — rAF-throttled scroll reveal with per-sibling stagger.
-- **Telemetry HUD** — FPS, memory, ping, connection, IST clock.
-- **PWA** — `manifest.webmanifest` + `sw.js` (network-first HTML, SWR assets, never caches cert PDFs / GitHub API / FormSubmit).
-- **Analytics** — privacy-friendly GoatCounter (no cookies), configured in `index.html`.
+- **Palette** - `#050507` base, crimson accent, cyan accent. Tokens in `:root` in `site.css` (light/dark themes).
+- **Type** - Inter + JetBrains Mono.
+- **Canvas FX** - custom 2D particle/boids field (`#fx`), DPR-capped, paused when hidden, reduced-motion safe.
+- **Reveals** - rAF-throttled scroll reveal with per-sibling stagger.
+- **Telemetry HUD** - FPS, memory, ping, connection, IST clock.
+- **PWA** - `manifest.webmanifest` + `sw.js` (network-first HTML, SWR assets, never caches cert PDFs / GitHub API / FormSubmit).
+- **Analytics** - privacy-friendly GoatCounter (no cookies), configured in `index.html`.
 
 ## Files
 
@@ -39,7 +39,7 @@ Plain **HTML, CSS and vanilla JavaScript** — no framework, no bundler, no buil
 | `site.js` | Canvas, UI behavior, vaults, modals, palette, chat widget |
 | `assets/` | Profile images, resume, icons/logo |
 | `certificates/` | Certificate PDFs/images served by the cert modal |
-| `chat-worker.js` | Cloudflare Worker (Gemini proxy for the AI assistant) — deploy separately, key in Worker secret |
+| `chat-worker.js` | Cloudflare Worker (Gemini proxy for the AI assistant) - deploy separately, key in Worker secret |
 | `sw.js` | Service worker (bump `CACHE_NAME` when site.css/site.js change) |
 | `sitemap.xml`, `robots.txt` | SEO |
 
@@ -60,7 +60,7 @@ GitHub Pages serves the `main` branch root. Push to `main` and the site rebuilds
 - Project filter counts derive from `data-tags` in `site.js`.
 - To add a certificate: drop file into `certificates/` and add a `.cert` button whose `data-cert` is `title|category|issuer|year|file|verifyUrl(optional)`.
 - Bump `CACHE_NAME` in `sw.js` whenever `site.css`/`site.js` change.
-- `assets/resume.pdf` is generated — rebuild from `Documents/` rather than editing here.
+- `assets/resume.pdf` is generated - rebuild from `Documents/` rather than editing here.
 
 ## AI assistant (Option B)
 
