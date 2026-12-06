@@ -571,7 +571,7 @@
   });
 
   // certificates
-  function fillCert(title, cat, issuer, year, file) {
+  function fillCert(title, cat, issuer, year, file, verifyUrl) {
     var url = 'certificates/' + file;
     $('#certTitle').textContent = title;
     $('#certSub').textContent = cat;
@@ -583,13 +583,18 @@
       var a = $(sel);
       if (a) a.setAttribute('href', url);
     });
+    var verify = $('#certVerify');
+    if (verify) {
+      if (verifyUrl) { verify.href = verifyUrl; verify.style.display = ''; }
+      else { verify.removeAttribute('href'); verify.style.display = 'none'; }
+    }
     openModal(certModal);
   }
 
   $$('.cert').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var parts = (btn.getAttribute('data-cert') || '').split('|');
-      fillCert(parts[0] || 'Certificate', parts[1] || '—', parts[2] || '—', parts[3] || '—', parts[4] || '');
+      fillCert(parts[0] || 'Certificate', parts[1] || '—', parts[2] || '—', parts[3] || '—', parts[4] || '', parts[5] || '');
     });
   });
 
@@ -1124,7 +1129,7 @@
     certIndex = (i + certVisible.length) % certVisible.length;
     var card = certVisible[certIndex];
     var parts = (card.getAttribute('data-cert') || '').split('|');
-    if (window.openCertModal) window.openCertModal(parts[0], parts[1], parts[2], parts[3], parts[4]);
+    if (window.openCertModal) window.openCertModal(parts[0], parts[1], parts[2], parts[3], parts[4], parts[5]);
     var label = $('#certPos');
     if (label) label.textContent = (certIndex + 1) + ' / ' + certVisible.length;
   }
