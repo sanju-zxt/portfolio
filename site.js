@@ -1432,7 +1432,7 @@
         return r.json().catch(function () { return {}; });
       }).then(function () {
         form.reset();
-        say('Sent - I usually reply within a day.', 'is-ok');
+        say('Sent - I usually reply within 24-48 hours.', 'is-ok');
       }).catch(function () {
         say('Form service unreachable, falling back to email.', 'is-bad');
         mailtoFallback(data);
@@ -1441,7 +1441,7 @@
       });
     });
 
-    if (status) status.textContent = 'Sends straight to my inbox - no mail client needed.';
+    if (status) status.textContent = 'Sends straight to my inbox. I usually reply within 24-48 hours.';
   })();
 
   /* ==========================================================
@@ -1498,6 +1498,18 @@
   if (document.readyState === 'complete') handleHash();
   else window.addEventListener('load', function () { setTimeout(handleHash, 300); });
 
+  // Copy email button
+  var copyEmailBtn = $('#copyEmail');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText('ssanju200610@gmail.com').then(function () {
+        var original = copyEmailBtn.textContent;
+        copyEmailBtn.textContent = 'Copied!';
+        setTimeout(function () { copyEmailBtn.textContent = original; }, 1500);
+      });
+    });
+  }
+
   /* ==========================================================
      9 | SERVICE WORKER
      ========================================================== */
@@ -1521,6 +1533,8 @@
     var form = $('#chatForm');
     var input = $('#chatInput');
     var suggest = $('#chatSuggest');
+    var clearBtn = $('#chatClear');
+    var disclaimer = $('#chatDisclaimer');
     if (!fab || !panel || !form || !input || !body) return;
 
     // Set this to your deployed Cloudflare Worker URL (see chat-worker.js).
@@ -1538,6 +1552,16 @@
       fab.setAttribute('aria-expanded', 'false');
       fab.focus();
     }
+    function clearChat() {
+      body.innerHTML = "";
+      var welcome = document.createElement("div");
+      welcome.className = "chat-msg chat-msg-ai";
+      welcome.textContent = "Hi, I am Lohith's portfolio assistant. Ask me about projects, experience, skills, certs, or how to contact him.";
+      body.appendChild(welcome);
+      if (suggest) suggest.style.display = "flex";
+      history = [];
+    }
+    if (clearBtn) clearBtn.addEventListener("click", clearChat);
     fab.addEventListener('click', function () { panel.hidden ? openChat() : closeChat(); });
     if (closeBtn) closeBtn.addEventListener('click', closeChat);
     document.addEventListener('keydown', function (e) {
@@ -1631,4 +1655,11 @@
         if (btn) ask(btn.getAttribute('data-q'));
       });
     }
+    // Keep suggestions visible after first AI reply
+    var originalAddMsg = addMsg;
+    addMsg = function(text, who, extraClass) {
+      var div = originalAddMsg(text, who, extraClass);
+      if (who === "ai" && suggest) suggest.style.display = "flex";
+      return div;
+    };
   })();
