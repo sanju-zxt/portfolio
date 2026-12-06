@@ -1507,3 +1507,126 @@
     });
   }
 })();
+
+  /* ==========================================================
+     17 — AI ASSISTANT (Gemini via Cloudflare Worker proxy)
+     ========================================================== */
+  (function () {
+    var fab = $('#chatFab');
+    var panel = $('#chatPanel');
+    var closeBtn = $('#chatClose');
+    var body = $('#chatBody');
+    var form = $('#chatForm');
+    var input = $('#chatInput');
+    var suggest = $('#chatSuggest');
+    if (!fab || !panel || !form || !input || !body) return;
+
+    // Set this to your deployed Cloudflare Worker URL (see chat-worker.js).
+    var CHAT_API = window.PORTFOLIO_CHAT_API || '';
+
+    function openChat() {
+      panel.hidden = false;
+      panel.setAttribute('aria-hidden', 'false');
+      fab.setAttribute('aria-expanded', 'true');
+      setTimeout(function () { input.focus(); }, 50);
+    }
+    function closeChat() {
+      panel.hidden = true;
+      panel.setAttribute('aria-hidden', 'true');
+      fab.setAttribute('aria-expanded', 'false');
+      fab.focus();
+    }
+    fab.addEventListener('click', function () { panel.hidden ? openChat() : closeChat(); });
+    if (closeBtn) closeBtn.addEventListener('click', closeChat);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) closeChat();
+    });
+
+    function addMsg(text, who, extraClass) {
+      var div = document.createElement('div');
+      div.className = 'chat-msg ' + (who === 'user' ? 'chat-msg-user' : 'chat-msg-ai') + (extraClass ? ' ' + extraClass : '');
+      div.textContent = text;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+      return div;
+    }
+
+    function buildContext() {
+      var projects = $$('.project h3').map(function (h) { return h.textContent.trim(); }).filter(Boolean);
+      var exps = $$('.exp h3').map(function (h) {
+        var card = h.closest('.exp-card');
+        var org = card ? $('.exp-org', card) : null;
+        var date = card ? $('.exp-date', card) : null;
+        return h.textContent.trim() + (org ? ' @ ' + org.textContent.replace(/\s+/g,' ').trim() : '') + (date ? ' (' + date.textContent.trim() + ')' : '');
+      });
+      var skills = $$('.skill-card h3').map(function (h) { return h.textContent.trim(); });
+      return [
+        'Name: Lohith Sanju P',
+        'Role: Full-stack developer / AI-ML engineer / Data & MLOps / AWS Student Builder Group Leader',
+        'Location: Bengaluru, India',
+        'Education: BE CSE (Data Science), Vijaya Vittala Institute of Technology (VTU), 2024-2028, CGPA 7.78',
+        'Contact: ssanju200610@gmail.com | GitHub github.com/sanju-zxt | LinkedIn linkedin.com/in/lohith-sanju-p | Credly credly.com/users/lohith-sanju-p | Portfolio sanju.runs-at.dev',
+        'Availability: part-time remote contract work (weekday evenings 3-7 hrs + weekends 6-10 hrs)',
+        'Experience: ' + exps.join(' || '),
+        'Projects: ' + projects.join(', '),
+        'Skills: ' + skills.join(', '),
+        'Certifications: 43+ credentials (AWS, IBM, Google Cloud, Oracle, Microsoft, HackerRank, Claude Academy, hackathons) — see Certifications vault on site.',
+        'Highlights: Lattice (post-quantum crypto risk platform, 68 API routes, 300/300 tests, live), Insurance Cross-Sell MLOps (0.7978 ROC-AUC, 2.5x lift, 47 tests), VVIT Hub (Flutter campus app), herald-emergency (Gemini incident intelligence).'
+      ].join('\n');
+    }
+
+    function localAnswer(q) {
+      var t = q.toLowerCase();
+      if (t.match(/contact|email|reach|hire|message/)) return 'You can reach Lohith at ssanju200610@gmail.com, on LinkedIn (linkedin.com/in/lohith-sanju-p), GitHub (github.com/sanju-zxt), or Credly. Use the contact form on this page too.';
+      if (t.match(/resume|cv/)) return 'You can open Lohith’s resume from the “Resume” button at the top of the page (assets/resume.pdf).';
+      if (t.match(/experience|work|intern|job|role/)) return 'Experience: AWS Student Builder Group Leader @ AWS (Nov 2026–Present, volunteer); Data Analytics Intern @ Thiranex EduTech LLP (Dec 2026–Present, remote); Open Source Contributor @ SWOC S7 (Dec 2026–Present); Full Stack Development Intern @ Skyforger Technologies (Feb–Apr 2026).';
+      if (t.match(/project|built|build|lattice|mlops|vvitu? ?hub|ignite/)) return 'Top projects: Lattice (post-quantum cryptography risk platform, 68 API routes, 300/300 tests), Insurance Cross-Sell MLOps (0.7978 ROC-AUC, 2.5x lift), VVIT Hub (Flutter campus super-app), IGNITE 2026 (event platform), herald-emergency (Gemini-powered incident intelligence). See the Projects vault for all 13.';
+      if (t.match(/skill|stack|tech|language|tool/)) return 'Core stack: React/TypeScript/JS, Node/Python/FastAPI, Flutter/Firebase, ML/MLOps (scikit-learn, MLflow, Docker), AWS/cloud, data analytics, Git/GitHub. See the Skills section for the full breakdown.';
+      if (t.match(/cert|credential|badge|credly/)) return 'Lohith has 43+ credentials across AI, data, cloud, security, and hackathons (AWS, IBM, Google Cloud, Oracle, Microsoft, HackerRank, Claude Academy). Open the Certifications vault or his Credly profile: credly.com/users/lohith-sanju-p.';
+      if (t.match(/available|freelance|contract|hire/)) return 'Lohith is available for part-time remote contract work: weekday evenings (3–7 hrs) + weekends (6–10 hrs). Email ssanju200610@gmail.com.';
+      return 'I can help with Lohith’s projects, experience, skills, certifications, or contact details. Try asking “What are Lohith’s top projects?”';
+    }
+
+    var history = [];
+    async function ask(question) {
+      var q = (question || '').trim();
+      if (!q) return;
+      addMsg(q, 'user');
+      input.value = '';
+      if (suggest) suggest.style.display = 'none';
+
+      var typing = addMsg('Thinking…', 'ai', 'chat-typing');
+
+      if (!CHAT_API) {
+        typing.remove();
+        addMsg(localAnswer(q) + '\n\n(AI mode is not configured yet — add your Worker URL to CHAT_API in site.js.)', 'ai', 'chat-msg-muted');
+        return;
+      }
+
+      try {
+        var res = await fetch(CHAT_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: q, history: history.slice(-8), context: buildContext() })
+        });
+        var data = await res.json().catch(function () { return {}; });
+        typing.remove();
+        if (!res.ok) throw new Error(data.error || ('Request failed (' + res.status + ')'));
+        var reply = (data.reply || '').trim() || localAnswer(q);
+        history.push({ role: 'user', content: q });
+        history.push({ role: 'assistant', content: reply });
+        addMsg(reply, 'ai');
+      } catch (err) {
+        typing.remove();
+        addMsg(localAnswer(q) + '\n\n(Live AI unavailable right now — showing local answer.)', 'ai', 'chat-msg-muted');
+      }
+    }
+
+    form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
+    if (suggest) {
+      suggest.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('[data-q]');
+        if (btn) ask(btn.getAttribute('data-q'));
+      });
+    }
+  })();

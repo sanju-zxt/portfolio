@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://api.github.com https://formsubmit.co; frame-src 'self'; form-action 'self' https://formsubmit.co; manifest-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://sanju.goatcounter.com; connect-src 'self' https://api.github.com https://formsubmit.co https://sanju.goatcounter.com https://*.workers.dev; frame-src 'self'; form-action 'self' https://formsubmit.co; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <title>Lohith Sanju P â€” Full-Stack / AI / Data Engineer</title>
   <meta name="description" content="Full-stack developer and AI engineer. AWS Student Builder Group Leader. Building MLOps pipelines with real impact, AI systems with judgment, and production web apps with tests.">
@@ -1011,6 +1011,12 @@
           <span class="contact-v">linkedin.com/in/lohith-sanju-p</span>
           <span class="contact-arrow">â†—</span>
         </a>
+
+        <a class="contact reveal" href="https://www.credly.com/users/lohith-sanju-p" target="_blank" rel="noopener">
+          <span class="contact-k">credly</span>
+          <span class="contact-v">credly.com/users/lohith-sanju-p</span>
+          <span class="contact-arrow">↗</span>
+        </a>
       </div>
 
       <div class="contact-band reveal">
@@ -1133,6 +1139,38 @@
     </div>
   </div>
 
+  <!-- AI Assistant -->
+  <button class="chat-fab" id="chatFab" aria-label="Open AI assistant" aria-expanded="false" aria-controls="chatPanel">
+    <i class="fas fa-sparkles" aria-hidden="true"></i>
+    <span>ask ai</span>
+  </button>
+  <section class="chat-panel" id="chatPanel" aria-label="AI assistant" aria-hidden="true" hidden>
+    <header class="chat-head">
+      <div>
+        <p class="chat-kicker">// portfolio assistant</p>
+        <h3>Ask about my work</h3>
+      </div>
+      <button class="modal-x" id="chatClose" aria-label="Close assistant"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+    </header>
+    <div class="chat-body" id="chatBody" aria-live="polite">
+      <div class="chat-msg chat-msg-ai">Hi — I’m Lohith’s portfolio assistant. Ask me about projects, experience, skills, certs, or how to contact him.</div>
+      <div class="chat-suggest" id="chatSuggest">
+        <button type="button" data-q="What are Lohith's top projects?">Top projects</button>
+        <button type="button" data-q="What is Lohith's experience?">Experience</button>
+        <button type="button" data-q="What skills and tech stack does he use?">Skills</button>
+        <button type="button" data-q="How can I contact Lohith?">Contact</button>
+      </div>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <label class="sr-only" for="chatInput">Ask a question</label>
+      <input id="chatInput" type="text" maxlength="500" placeholder="Ask about projects, skills, experience..." autocomplete="off">
+      <button class="btn btn-primary" id="chatSend" type="submit">send</button>
+    </form>
+    <p class="chat-note" id="chatNote">Powered by Gemini via a secure proxy. Answers are based on this portfolio.</p>
+  </section>
+
+  <!-- Privacy-friendly analytics (GoatCounter, no cookies). Create site at goatcounter.com and replace data-goatcounter. -->
+  <script data-goatcounter="https://sanju.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script src="site.js" defer></script>
 </body>
 </html>
